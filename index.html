@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROYALBET88 — Platform Game Premium</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold-dark: #B8860B;
+    --gold-light: #FFF0A0;
+    --crimson: #DC143C;
+    --crimson-dark: #8B0000;
+    --emerald: #00C851;
+    --bg-deep: #0A0A0F;
+    --bg-card: #12121A;
+    --bg-surface: #1A1A2E;
+    --bg-elevated: #22223A;
+    --text-primary: #F0E6D3;
+    --text-muted: #8A8A9A;
+    --border: rgba(255,215,0,0.15);
+    --glow-gold: 0 0 20px rgba(255,215,0,0.4);
+    --glow-red: 0 0 20px rgba(220,20,60,0.4);
+    --glow-green: 0 0 20px rgba(0,200,81,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(220,20,60,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(255,215,0,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(26,26,46,0.9) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .font-display { font-family: 'Cinzel Decorative', cursive; }
+  .font-mono { font-family: 'Orbitron', monospace; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+  /* Gold gradient text */
+  .text-gold { color: var(--gold); }
+  .text-gold-grad {
+    background: linear-gradient(135deg, #FFD700, #FFF0A0, #B8860B);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .text-crimson { color: var(--crimson); }
+
+  /* Cards */
+  .glass-card {
+    background: rgba(26,26,46,0.8);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+  }
+  .glass-card:hover {
+    border-color: rgba(255,215,0,0.35);
+    box-shadow: var(--glow-gold);
+    transform: translateY(-2px);
+  }
+
+  /* Buttons */
+  .btn-gold {
+    background: linear-gradient(135deg, #B8860B, #FFD700, #B8860B);
+    color: #000;
+    font-weight: 700;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .btn-gold:hover { box-shadow: var(--glow-gold); transform: scale(1.03); filter: brightness(1.1); }
+  .btn-crimson {
+    background: linear-gradient(135deg, #8B0000, #DC143C, #8B0000);
+    color: #fff;
+    font-weight: 700; font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem; letter-spacing: 0.05em;
+    padding: 10px 24px; border-radius: 8px; border: none; cursor: pointer; transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .btn-crimson:hover { box-shadow: var(--glow-red); transform: scale(1.03); }
+  .btn-emerald {
+    background: linear-gradient(135deg, #006400, #00C851, #006400);
+    color: #fff;
+    font-weight: 700; font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem; letter-spacing: 0.05em;
+    padding: 10px 24px; border-radius: 8px; border: none; cursor: pointer; transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .btn-emerald:hover { box-shadow: var(--glow-green); transform: scale(1.03); }
+  .btn-outline {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    font-weight: 600; font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem; letter-spacing: 0.05em;
+    padding: 8px 20px; border-radius: 8px; cursor: pointer; transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .btn-outline:hover { background: rgba(255,215,0,0.1); }
+
+  /* Navbar */
+  #navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,15,0.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+  }
+
+  /* Sidebar */
+  #sidebar {
+    position: fixed; top: 64px; left: 0; bottom: 0; width: 220px; z-index: 90;
+    background: rgba(10,10,15,0.97);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    transition: transform 0.3s;
+  }
+  .sidebar-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 20px; cursor: pointer;
+    color: var(--text-muted); font-size: 0.95rem; font-weight: 600;
+    transition: all 0.2s; border-left: 3px solid transparent;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .sidebar-item:hover, .sidebar-item.active {
+    color: var(--gold); border-left-color: var(--gold);
+    background: rgba(255,215,0,0.06);
+  }
+
+  /* Main Content */
+  #main { margin-left: 220px; padding-top: 64px; min-height: 100vh; position: relative; z-index: 1; }
+
+  /* Game sections */
+  .section { display: none; padding: 30px; animation: fadeIn 0.4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+  /* Spin Wheel */
+  #wheelCanvas { border-radius: 50%; box-shadow: 0 0 40px rgba(255,215,0,0.3); }
+  .wheel-outer {
+    background: radial-gradient(circle, #1A1A2E 0%, #0A0A0F 100%);
+    border: 4px solid var(--gold);
+    border-radius: 50%;
+    padding: 8px;
+    display: inline-block;
+    box-shadow: 0 0 30px rgba(255,215,0,0.2), inset 0 0 30px rgba(0,0,0,0.5);
+  }
+
+  /* Slot machine */
+  .slot-reel {
+    width: 90px; height: 90px;
+    background: var(--bg-card);
+    border: 2px solid var(--gold-dark);
+    border-radius: 8px;
+    font-size: 2.5rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.1s;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+  }
+  .slot-reel.spinning { animation: slotSpin 0.08s linear infinite; }
+  @keyframes slotSpin { 0%{transform:translateY(0)}50%{transform:translateY(-5px)}100%{transform:translateY(0)} }
+
+  /* Card game */
+  .playing-card {
+    width: 70px; height: 100px;
+    background: white; border-radius: 8px;
+    border: 2px solid #ddd;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 1.4rem; font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    cursor: pointer; transition: transform 0.2s;
+    color: #222;
+  }
+  .playing-card.red { color: #DC143C; }
+  .playing-card:hover { transform: translateY(-5px); }
+  .playing-card.back {
+    background: linear-gradient(135deg, #1A1A5E, #000080);
+    color: var(--gold); border: 2px solid var(--gold-dark);
+  }
+
+  /* Balance display */
+  .balance-pill {
+    background: rgba(255,215,0,0.1);
+    border: 1px solid rgba(255,215,0,0.4);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.85rem;
+    color: var(--gold);
+  }
+
+  /* Roulette */
+  .roulette-number {
+    width: 38px; height: 38px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem;
+    cursor: pointer; transition: all 0.2s;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .roulette-number:hover { transform: scale(1.15); box-shadow: 0 0 12px rgba(255,215,0,0.5); }
+  .roulette-number.selected { box-shadow: 0 0 15px rgba(255,215,0,0.8); border: 2px solid var(--gold); transform: scale(1.1); }
+
+  /* Sport odds */
+  .odds-btn {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 16px;
+    cursor: pointer; transition: all 0.2s;
+    text-align: center;
+  }
+  .odds-btn:hover { border-color: var(--gold); background: rgba(255,215,0,0.08); }
+  .odds-btn.selected { border-color: var(--gold); background: rgba(255,215,0,0.15); box-shadow: var(--glow-gold); }
+
+  /* Toast */
+  #toast {
+    position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+    padding: 14px 24px; border-radius: 10px;
+    font-family: 'Rajdhani', sans-serif; font-size: 1rem; font-weight: 600;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    max-width: 320px;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+  #toast.win { background: linear-gradient(135deg,#006400,#00C851); color:#fff; box-shadow: var(--glow-green); }
+  #toast.lose { background: linear-gradient(135deg,#8B0000,#DC143C); color:#fff; box-shadow: var(--glow-red); }
+  #toast.info { background: linear-gradient(135deg,#B8860B,#FFD700); color:#000; box-shadow: var(--glow-gold); }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 500;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .modal-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 32px;
+    max-width: 480px; width: 90%;
+    box-shadow: 0 0 60px rgba(255,215,0,0.15);
+  }
+
+  /* Input */
+  .input-field {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 16px;
+    color: var(--text-primary); font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem; width: 100%;
+    transition: border-color 0.2s;
+  }
+  .input-field:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 10px rgba(255,215,0,0.2); }
+
+  /* Live badge */
+  .live-badge {
+    background: var(--crimson);
+    color: white; font-size: 0.7rem; font-weight: 700;
+    padding: 2px 8px; border-radius: 4px;
+    letter-spacing: 0.1em;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+  /* Progress bar */
+  .progress-bar {
+    height: 8px; background: var(--bg-card);
+    border-radius: 4px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 4px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    transition: width 0.5s ease;
+  }
+
+  /* Dice */
+  .dice-face {
+    width: 70px; height: 70px;
+    background: white; border-radius: 12px;
+    display: grid; padding: 10px;
+    gap: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    transition: transform 0.2s;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    background: #111; border-radius: 50%;
+    align-self: center; justify-self: center;
+  }
+
+  /* Ticker */
+  .ticker-wrap { overflow: hidden; }
+  .ticker { display: flex; animation: ticker 30s linear infinite; white-space: nowrap; }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .ticker-item { padding: 0 30px; font-size: 0.8rem; }
+
+  /* Number board */
+  .num-grid { display: grid; grid-template-columns: repeat(10,1fr); gap: 6px; }
+
+  /* Responsive */
+  @media(max-width:768px) {
+    #sidebar { transform: translateX(-100%); }
+    #main { margin-left: 0; }
+    #sidebar.open { transform: translateX(0); }
+  }
+
+  /* Glow animations */
+  @keyframes goldGlow { 0%,100%{box-shadow:0 0 10px rgba(255,215,0,0.3)} 50%{box-shadow:0 0 30px rgba(255,215,0,0.7)} }
+  .glow-anim { animation: goldGlow 2s ease-in-out infinite; }
+
+  /* Table styles */
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th { background: rgba(255,215,0,0.1); color: var(--gold); padding: 10px 14px; text-align: left; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .data-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+  .data-table tr:hover td { background: rgba(255,215,0,0.04); }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="flex items-center justify-between px-6 h-16">
+  <div class="flex items-center gap-4">
+    <button id="menuBtn" class="text-gold text-xl mr-2 md:hidden">☰</button>
+    <span class="font-display text-gold text-xl tracking-wider">ROYAL<span class="text-crimson">BET</span>88</span>
+    <div class="ticker-wrap hidden lg:block" style="width:300px;border-left:1px solid var(--border);padding-left:12px">
+      <div class="ticker text-muted gap-0" id="tickerContent"></div>
+    </div>
+  </div>
+  <div class="flex items-center gap-3">
+    <div class="balance-pill flex items-center gap-2">
+      <span style="font-size:0.7rem;opacity:0.7">SALDO</span>
+      <span id="navBalance" class="font-mono">Rp 0</span>
+    </div>
+    <button class="btn-gold text-sm py-2 px-4" onclick="showModal('deposit')">+ TOP UP</button>
+    <button class="btn-outline text-sm py-2 px-4" onclick="showModal('withdraw')">TARIK</button>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="p-4 border-b" style="border-color:var(--border)">
+    <div class="text-xs text-muted uppercase tracking-widest mb-1">Menu Utama</div>
+  </div>
+  <nav>
+    <div class="sidebar-item active" onclick="showSection('home')" id="nav-home">
+      <span>🏠</span><span>Beranda</span>
+    </div>
+    <div class="sidebar-item" onclick="showSection('spin')" id="nav-spin">
+      <span>🎡</span><span>Spin & Lotere</span>
+    </div>
+    <div class="sidebar-item" onclick="showSection('guess')" id="nav-guess">
+      <span>🔢</span><span>Tebak Angka</span>
+    </div>
+    <div class="sidebar-item" onclick="showSection('cards')" id="nav-cards">
+      <span>🃏</span><span>Permainan Kartu</span>
+    </div>
+    <div class="sidebar-item" onclick="showSection('sport')" id="nav-sport">
+      <span>⚽</span><span>Sportsbook</span>
+    </div>
+    <div class="sidebar-item" onclick="showSection('live')" id="nav-live">
+      <span>🎰</span><span>Live Casino</span>
+    </div>
+    <div class="sidebar-item" onclick="showSection('slot')" id="nav-slot">
+      <span>🍒</span><span>Slot Klasik</span>
+    </div>
+    <div class="sidebar-item" onclick="showSection('wallet')" id="nav-wallet">
+      <span>💳</span><span>Dompet</span>
+    </div>
+    <div class="sidebar-item" onclick="showSection('history')" id="nav-history">
+      <span>📋</span><span>Riwayat</span>
+    </div>
+  </nav>
+  <div class="p-4 mt-4" style="border-top:1px solid var(--border)">
+    <div class="text-xs text-muted mb-2">Referral Code</div>
+    <div class="font-mono text-gold text-sm">RB88-PROMO</div>
+    <div class="text-xs text-muted mt-1">Bonus 50% deposit pertama</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main id="main">
+
+<!-- ===== HOME ===== -->
+<div id="section-home" class="section active">
+  <div class="mb-6">
+    <h1 class="font-display text-2xl text-gold-grad mb-1">Selamat Datang di ROYALBET88</h1>
+    <p class="text-muted text-sm">Platform game premium terpercaya sejak 2020</p>
+  </div>
+
+  <!-- Stats bar -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="glass-card p-4 text-center">
+      <div class="font-mono text-2xl text-gold mb-1" id="statBalance">Rp 0</div>
+      <div class="text-xs text-muted uppercase tracking-widest">Saldo Aktif</div>
+    </div>
+    <div class="glass-card p-4 text-center">
+      <div class="font-mono text-2xl text-emerald-400 mb-1" id="statWin">Rp 0</div>
+      <div class="text-xs text-muted uppercase tracking-widest">Total Menang</div>
+    </div>
+    <div class="glass-card p-4 text-center">
+      <div class="font-mono text-2xl text-red-400 mb-1" id="statLose">Rp 0</div>
+      <div class="text-xs text-muted uppercase tracking-widest">Total Kalah</div>
+    </div>
+    <div class="glass-card p-4 text-center">
+      <div class="font-mono text-2xl text-gold mb-1" id="statGames">0</div>
+      <div class="text-xs text-muted uppercase tracking-widest">Total Main</div>
+    </div>
+  </div>
+
+  <!-- Promo banner -->
+  <div class="glass-card p-6 mb-8 glow-anim" style="background:linear-gradient(135deg,rgba(220,20,60,0.15),rgba(255,215,0,0.1))">
+    <div class="flex items-center justify-between flex-wrap gap-4">
+      <div>
+        <div class="font-display text-xl text-gold mb-1">🎁 BONUS DEPOSIT 100%</div>
+        <div class="text-muted text-sm">Deposit minimal Rp 50.000 dan dapatkan bonus 100% untuk member baru!</div>
+      </div>
+      <button class="btn-gold" onclick="showModal('deposit')">CLAIM SEKARANG</button>
+    </div>
+  </div>
+
+  <!-- Game grid -->
+  <h2 class="text-lg font-bold text-gold mb-4 uppercase tracking-widest">🎮 Semua Permainan</h2>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 mb-8">
+    <div class="glass-card p-5 cursor-pointer" onclick="showSection('spin')">
+      <div class="text-4xl mb-3">🎡</div>
+      <div class="font-bold text-gold mb-1">Spin & Lotere</div>
+      <div class="text-xs text-muted">Putar roda keberuntungan Anda</div>
+      <div class="mt-3 text-xs text-emerald-400">● Online • Jackpot Rp 10jt</div>
+    </div>
+    <div class="glass-card p-5 cursor-pointer" onclick="showSection('guess')">
+      <div class="text-4xl mb-3">🔢</div>
+      <div class="font-bold text-gold mb-1">Tebak Angka</div>
+      <div class="text-xs text-muted">Tebak angka keberuntungan</div>
+      <div class="mt-3 text-xs text-emerald-400">● Online • Hadiah 10x lipat</div>
+    </div>
+    <div class="glass-card p-5 cursor-pointer" onclick="showSection('cards')">
+      <div class="text-4xl mb-3">🃏</div>
+      <div class="font-bold text-gold mb-1">Permainan Kartu</div>
+      <div class="text-xs text-muted">Blackjack & Poker premium</div>
+      <div class="mt-3 text-xs text-emerald-400">● Online • Live dealer</div>
+    </div>
+    <div class="glass-card p-5 cursor-pointer" onclick="showSection('sport')">
+      <div class="text-4xl mb-3">⚽</div>
+      <div class="font-bold text-gold mb-1">Sportsbook</div>
+      <div class="text-xs text-muted">Taruhan olahraga live</div>
+      <div class="mt-3 text-xs text-red-400"><span class="live-badge">LIVE</span> 12 pertandingan</div>
+    </div>
+    <div class="glass-card p-5 cursor-pointer" onclick="showSection('live')">
+      <div class="text-4xl mb-3">🎰</div>
+      <div class="font-bold text-gold mb-1">Live Casino</div>
+      <div class="text-xs text-muted">Baccarat & Roulette live</div>
+      <div class="mt-3 text-xs text-red-400"><span class="live-badge">LIVE</span> Dealer cantik</div>
+    </div>
+    <div class="glass-card p-5 cursor-pointer" onclick="showSection('slot')">
+      <div class="text-4xl mb-3">🍒</div>
+      <div class="font-bold text-gold mb-1">Slot Klasik</div>
+      <div class="text-xs text-muted">Mesin slot tradisional</div>
+      <div class="mt-3 text-xs text-emerald-400">● Online • RTP 96%</div>
+    </div>
+  </div>
+
+  <!-- Leaderboard -->
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <h2 class="text-lg font-bold text-gold mb-4 uppercase tracking-widest">🏆 Top Pemenang</h2>
+      <div class="glass-card overflow-hidden">
+        <table class="data-table">
+          <thead><tr><th>#</th><th>Pemain</th><th>Kemenangan</th></tr></thead>
+          <tbody id="leaderboardTb"></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h2 class="text-lg font-bold text-gold mb-4 uppercase tracking-widest">🔔 Aktivitas Terbaru</h2>
+      <div class="glass-card p-4 space-y-3" id="activityFeed"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SPIN & LOTERE ===== -->
+<div id="section-spin" class="section">
+  <h1 class="font-display text-2xl text-gold-grad mb-6">🎡 Spin & Lotere</h1>
+  <div class="grid md:grid-cols-2 gap-8">
+    <!-- Spin Wheel -->
+    <div>
+      <h2 class="font-bold text-gold mb-4 uppercase tracking-widest text-sm">Roda Keberuntungan</h2>
+      <div class="glass-card p-6 text-center">
+        <div class="relative inline-block mb-4">
+          <div class="wheel-outer">
+            <canvas id="wheelCanvas" width="280" height="280"></canvas>
+          </div>
+          <!-- Pointer -->
+          <div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:2rem;filter:drop-shadow(0 0 8px gold)">▼</div>
+        </div>
+        <div class="flex items-center gap-3 justify-center mb-4">
+          <div>
+            <div class="text-xs text-muted mb-1">Taruhan</div>
+            <input id="spinBet" type="number" class="input-field" style="width:130px;text-align:center" placeholder="10000" min="1000" value="10000">
+          </div>
+        </div>
+        <button class="btn-gold w-full text-lg py-3" id="spinBtn" onclick="spinWheel()">🎡 PUTAR SEKARANG</button>
+        <div id="spinResult" class="mt-4 text-lg font-bold"></div>
+      </div>
+    </div>
+
+    <!-- Lotere -->
+    <div>
+      <h2 class="font-bold text-gold mb-4 uppercase tracking-widest text-sm">Lotere 4D</h2>
+      <div class="glass-card p-6">
+        <div class="mb-4 p-3 rounded-lg text-center" style="background:rgba(255,215,0,0.08);border:1px solid var(--border)">
+          <div class="text-xs text-muted mb-1">JACKPOT POOL</div>
+          <div class="font-mono text-2xl text-gold">Rp 127.500.000</div>
+        </div>
+        <div class="mb-4">
+          <div class="text-sm text-muted mb-2">Pilih 4 Angka (0-9)</div>
+          <div class="flex gap-2 justify-center mb-3" id="lotereSlots">
+            <input class="input-field text-center font-mono text-2xl text-gold" style="width:65px;height:65px" maxlength="1" id="lot0" oninput="lotereNext(0)">
+            <input class="input-field text-center font-mono text-2xl text-gold" style="width:65px;height:65px" maxlength="1" id="lot1" oninput="lotereNext(1)">
+            <input class="input-field text-center font-mono text-2xl text-gold" style="width:65px;height:65px" maxlength="1" id="lot2" oninput="lotereNext(2)">
+            <input class="input-field text-center font-mono text-2xl text-gold" style="width:65px;height:65px" maxlength="1" id="lot3">
+          </div>
+          <button class="btn-outline text-xs py-1 px-3 w-full mb-3" onclick="lotereRandom()">🎲 ACAK ANGKA</button>
+        </div>
+        <div class="mb-4">
+          <div class="text-xs text-muted mb-1">Nominal Taruhan</div>
+          <input id="lotereBet" type="number" class="input-field" placeholder="50000" min="5000" value="50000">
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-4 text-center text-xs">
+          <div class="p-2 rounded" style="background:rgba(255,215,0,0.08)">4D<br><span class="text-gold font-bold">x3000</span></div>
+          <div class="p-2 rounded" style="background:rgba(255,215,0,0.08)">3D<br><span class="text-gold font-bold">x400</span></div>
+          <div class="p-2 rounded" style="background:rgba(255,215,0,0.08)">2D<br><span class="text-gold font-bold">x70</span></div>
+        </div>
+        <button class="btn-crimson w-full" onclick="buyLotere()">🎟️ BELI TIKET</button>
+        <div id="lotereResult" class="mt-3 text-center text-sm font-bold"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TEBAK ANGKA ===== -->
+<div id="section-guess" class="section">
+  <h1 class="font-display text-2xl text-gold-grad mb-6">🔢 Tebak Angka</h1>
+  <div class="grid md:grid-cols-2 gap-8">
+    <!-- Tebak 1-100 -->
+    <div class="glass-card p-6">
+      <h2 class="font-bold text-gold mb-4">Tebak Angka 1-100</h2>
+      <div class="mb-4 p-4 rounded-lg text-center" style="background:rgba(255,215,0,0.06)">
+        <div class="text-sm text-muted mb-1">Hadiah jika benar</div>
+        <div class="font-mono text-xl text-gold">10x Taruhan</div>
+      </div>
+      <div class="mb-4">
+        <div class="num-grid" id="numGrid"></div>
+      </div>
+      <div class="mb-4">
+        <div class="text-xs text-muted mb-1">Atau ketik angka (1-100)</div>
+        <input id="guessInput" type="number" class="input-field" min="1" max="100" placeholder="Angka pilihan Anda">
+      </div>
+      <div class="mb-4">
+        <div class="text-xs text-muted mb-1">Taruhan</div>
+        <input id="guessBet" type="number" class="input-field" placeholder="10000" min="1000" value="10000">
+      </div>
+      <button class="btn-gold w-full" onclick="playGuess()">🎯 TEBAK SEKARANG</button>
+      <div id="guessResult" class="mt-4 text-center"></div>
+    </div>
+
+    <!-- Dadu -->
+    <div class="glass-card p-6">
+      <h2 class="font-bold text-gold mb-4">Tebak Dadu</h2>
+      <div class="flex justify-center gap-6 mb-6" id="diceDisplay">
+        <div id="dice1" class="dice-face"></div>
+        <div id="dice2" class="dice-face"></div>
+      </div>
+      <div class="grid grid-cols-2 gap-3 mb-4">
+        <div>
+          <div class="text-xs text-muted mb-1">Pilih Jenis Taruhan</div>
+          <select id="diceBetType" class="input-field">
+            <option value="ganjil">Ganjil (2x)</option>
+            <option value="genap">Genap (2x)</option>
+            <option value="besar">Besar 8-12 (2.5x)</option>
+            <option value="kecil">Kecil 2-7 (2.5x)</option>
+            <option value="double">Double (5x)</option>
+          </select>
+        </div>
+        <div>
+          <div class="text-xs text-muted mb-1">Taruhan</div>
+          <input id="diceBet" type="number" class="input-field" placeholder="10000" value="10000">
+        </div>
+      </div>
+      <button class="btn-crimson w-full mb-3" onclick="rollDice()">🎲 LEMPAR DADU</button>
+      <div id="diceResult" class="text-center font-bold"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== KARTU ===== -->
+<div id="section-cards" class="section">
+  <h1 class="font-display text-2xl text-gold-grad mb-6">🃏 Permainan Kartu</h1>
+  <div class="flex gap-3 mb-6">
+    <button class="btn-gold" id="tabBJ" onclick="switchCardGame('blackjack')">Blackjack</button>
+    <button class="btn-outline" id="tabPoker" onclick="switchCardGame('poker')">Poker</button>
+  </div>
+
+  <!-- Blackjack -->
+  <div id="bj-game">
+    <div class="glass-card p-6">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-sm text-muted uppercase tracking-widest mb-3">Dealer</h3>
+          <div class="flex gap-2 flex-wrap mb-2" id="dealerCards"></div>
+          <div class="font-mono text-xl text-gold" id="dealerScore">Nilai: -</div>
+        </div>
+        <div>
+          <h3 class="text-sm text-muted uppercase tracking-widest mb-3">Anda</h3>
+          <div class="flex gap-2 flex-wrap mb-2" id="playerCards"></div>
+          <div class="font-mono text-xl text-gold" id="playerScore">Nilai: -</div>
+        </div>
+      </div>
+      <div id="bjStatus" class="text-center text-xl font-bold my-4"></div>
+      <div class="flex items-center gap-3 flex-wrap justify-center mt-4">
+        <div>
+          <div class="text-xs text-muted mb-1">Taruhan</div>
+          <input id="bjBet" type="number" class="input-field" style="width:120px" placeholder="10000" value="10000">
+        </div>
+        <button class="btn-gold" id="bjDealBtn" onclick="bjDeal()">🃏 DEAL</button>
+        <button class="btn-emerald hidden" id="bjHitBtn" onclick="bjHit()">HIT</button>
+        <button class="btn-crimson hidden" id="bjStandBtn" onclick="bjStand()">STAND</button>
+        <button class="btn-outline hidden" id="bjDoubleBtn" onclick="bjDouble()">DOUBLE</button>
+      </div>
+      <div class="mt-4 p-3 rounded-lg text-sm text-muted" style="background:rgba(255,255,255,0.03)">
+        <strong class="text-gold">Cara main:</strong> Dapatkan nilai kartu mendekati 21 tanpa melebihi. Menang 1x taruhan, Blackjack 1.5x taruhan.
+      </div>
+    </div>
+  </div>
+
+  <!-- Poker -->
+  <div id="poker-game" class="hidden">
+    <div class="glass-card p-6">
+      <div class="mb-6">
+        <h3 class="text-sm text-muted uppercase tracking-widest mb-3">Kartu Komunitas</h3>
+        <div class="flex gap-2 flex-wrap" id="communityCards"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="text-sm text-muted uppercase tracking-widest mb-3">Kartu Anda</h3>
+          <div class="flex gap-2" id="pokerPlayerCards"></div>
+          <div class="mt-2 text-gold font-bold" id="pokerHandRank"></div>
+        </div>
+        <div>
+          <h3 class="text-sm text-muted uppercase tracking-widest mb-3">Kartu Lawan (AI)</h3>
+          <div class="flex gap-2" id="pokerAICards"></div>
+          <div class="mt-2 text-red-400 font-bold" id="pokerAIRank"></div>
+        </div>
+      </div>
+      <div id="pokerStatus" class="text-center text-xl font-bold my-4"></div>
+      <div class="flex gap-3 flex-wrap justify-center mt-4">
+        <div>
+          <div class="text-xs text-muted mb-1">Taruhan</div>
+          <input id="pokerBet" type="number" class="input-field" style="width:120px" placeholder="20000" value="20000">
+        </div>
+        <button class="btn-gold" onclick="pokerDeal()">🃏 DEAL BARU</button>
+        <button class="btn-emerald hidden" id="pokerCallBtn" onclick="pokerCall()">CALL</button>
+        <button class="btn-crimson hidden" id="pokerFoldBtn" onclick="pokerFold()">FOLD</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SPORTSBOOK ===== -->
+<div id="section-sport" class="section">
+  <h1 class="font-display text-2xl text-gold-grad mb-6">⚽ Sportsbook</h1>
+  <div class="grid md:grid-cols-3 gap-6">
+    <!-- Match list -->
+    <div class="md:col-span-2">
+      <div class="flex gap-2 mb-4 flex-wrap">
+        <button class="btn-gold text-xs py-2 px-3" onclick="filterSport('all')">Semua</button>
+        <button class="btn-outline text-xs py-2 px-3" onclick="filterSport('football')">⚽ Sepak Bola</button>
+        <button class="btn-outline text-xs py-2 px-3" onclick="filterSport('basketball')">🏀 Basket</button>
+        <button class="btn-outline text-xs py-2 px-3" onclick="filterSport('tennis')">🎾 Tenis</button>
+        <button class="btn-outline text-xs py-2 px-3" onclick="filterSport('boxing')">🥊 Tinju</button>
+      </div>
+      <div id="matchList" class="space-y-3"></div>
+    </div>
+    <!-- Bet slip -->
+    <div>
+      <h2 class="font-bold text-gold mb-4 text-sm uppercase tracking-widest">📋 Slip Taruhan</h2>
+      <div class="glass-card p-4">
+        <div id="betSlipItems" class="space-y-2 mb-4 min-h-20">
+          <div class="text-center text-muted text-sm py-4">Pilih odds dari pertandingan</div>
+        </div>
+        <div class="border-t pt-3" style="border-color:var(--border)">
+          <div class="mb-3">
+            <div class="text-xs text-muted mb-1">Jumlah Taruhan</div>
+            <input id="sportBetAmount" type="number" class="input-field" placeholder="50000" value="50000">
+          </div>
+          <div class="flex justify-between text-sm mb-3">
+            <span class="text-muted">Potensi Menang</span>
+            <span class="text-gold font-mono" id="potentialWin">Rp 0</span>
+          </div>
+          <button class="btn-gold w-full" onclick="placeSportBet()">🎯 PASANG TARUHAN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LIVE CASINO ===== -->
+<div id="section-live" class="section">
+  <h1 class="font-display text-2xl text-gold-grad mb-6">🎰 Live Casino</h1>
+  <div class="flex gap-3 mb-6">
+    <button class="btn-gold" id="tabBacc" onclick="switchLive('baccarat')">Baccarat</button>
+    <button class="btn-outline" id="tabRoule" onclick="switchLive('roulette')">Roulette</button>
+  </div>
+
+  <!-- Baccarat -->
+  <div id="baccarat-game">
+    <div class="glass-card p-6">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="live-badge">LIVE</span>
+        <span class="text-muted text-sm">Dealer: Siska | Meja 3 | Game #4827</span>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 mb-6">
+        <div class="text-center">
+          <h3 class="text-sm text-muted uppercase tracking-widest mb-3">BANKER</h3>
+          <div class="flex gap-2 justify-center mb-2" id="bankerCards"></div>
+          <div class="font-mono text-3xl text-gold" id="bankerScore">-</div>
+        </div>
+        <div class="text-center">
+          <h3 class="text-sm text-muted uppercase tracking-widest mb-3">PLAYER</h3>
+          <div class="flex gap-2 justify-center mb-2" id="baccPlayerCards"></div>
+          <div class="font-mono text-3xl text-gold" id="baccPlayerScore">-</div>
+        </div>
+      </div>
+      <div id="baccResult" class="text-center text-2xl font-bold mb-6"></div>
+      <div class="grid grid-cols-3 gap-3 mb-6">
+        <div class="odds-btn" id="betBanker" onclick="selectBaccBet('banker')">
+          <div class="text-xs text-muted mb-1">BANKER</div>
+          <div class="text-gold font-bold">0.95x</div>
+        </div>
+        <div class="odds-btn" id="betTie" onclick="selectBaccBet('tie')">
+          <div class="text-xs text-muted mb-1">SERI</div>
+          <div class="text-gold font-bold">8x</div>
+        </div>
+        <div class="odds-btn" id="betPlayer" onclick="selectBaccBet('player')">
+          <div class="text-xs text-muted mb-1">PLAYER</div>
+          <div class="text-gold font-bold">1x</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 justify-center flex-wrap">
+        <div>
+          <div class="text-xs text-muted mb-1">Taruhan</div>
+          <input id="baccBet" type="number" class="input-field" style="width:130px" placeholder="25000" value="25000">
+        </div>
+        <button class="btn-gold" onclick="playBaccarat()">🃏 DEAL KARTU</button>
+      </div>
+      <!-- Road map -->
+      <div class="mt-6">
+        <div class="text-xs text-muted uppercase tracking-widest mb-2">Road Map</div>
+        <div class="flex flex-wrap gap-1" id="baccRoadMap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roulette -->
+  <div id="roulette-game" class="hidden">
+    <div class="glass-card p-6">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="live-badge">LIVE</span>
+        <span class="text-muted text-sm">Dealer: Ratna | Meja 1 | European Roulette</span>
+      </div>
+      <div class="text-center mb-6">
+        <div id="rouletteWheel" class="inline-block w-32 h-32 rounded-full border-4 flex items-center justify-center font-mono text-3xl font-bold text-gold" style="border-color:var(--gold);background:var(--bg-card)">?</div>
+        <div id="rouletteHistory" class="flex gap-1 justify-center mt-3 flex-wrap"></div>
+      </div>
+      <!-- Betting table -->
+      <div class="mb-4">
+        <div class="text-xs text-muted uppercase tracking-widest mb-2">Pilih Nomor (0-36)</div>
+        <div class="grid gap-1 mb-3" style="grid-template-columns:repeat(13,1fr)">
+          <div class="roulette-number" style="background:#2d7a22;grid-column:1" onclick="selectRouletteNum(0)">0</div>
+          <div id="rouletteNums" class="contents"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mt-3">
+          <button class="odds-btn text-sm" onclick="rouletteOutside('red')">🔴 Merah (2x)</button>
+          <button class="odds-btn text-sm" onclick="rouletteOutside('black')">⚫ Hitam (2x)</button>
+          <button class="odds-btn text-sm" onclick="rouletteOutside('green')">🟢 Nol</button>
+          <button class="odds-btn text-sm" onclick="rouletteOutside('odd')">Ganjil (2x)</button>
+          <button class="odds-btn text-sm" onclick="rouletteOutside('even')">Genap (2x)</button>
+          <button class="odds-btn text-sm" onclick="rouletteOutside('high')">19-36 (2x)</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 flex-wrap mb-4">
+        <div>
+          <div class="text-xs text-muted mb-1">Taruhan</div>
+          <input id="rouletteBet" type="number" class="input-field" style="width:130px" placeholder="25000" value="25000">
+        </div>
+        <div>
+          <div class="text-xs text-muted mb-1">Pilihan: <span id="rouletteChoice" class="text-gold">-</span></div>
+          <button class="btn-gold" onclick="spinRoulette()">🎰 PUTAR ROULETTE</button>
+        </div>
+        <button class="btn-outline text-xs" onclick="rouletteClear()">✕ Hapus</button>
+      </div>
+      <div id="rouletteResult" class="text-center text-xl font-bold"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLOT KLASIK ===== -->
+<div id="section-slot" class="section">
+  <h1 class="font-display text-2xl text-gold-grad mb-6">🍒 Slot Klasik</h1>
+  <div class="max-w-xl mx-auto">
+    <div class="glass-card p-8 text-center">
+      <!-- Machine top -->
+      <div class="mb-2 p-3 rounded-lg" style="background:linear-gradient(180deg,#2a1a00,#3d2600);border:2px solid var(--gold-dark)">
+        <div class="font-display text-xl text-gold">♛ ROYAL SLOT ♛</div>
+      </div>
+
+      <!-- Reels -->
+      <div class="flex justify-center gap-3 p-6 rounded-lg my-4" style="background:#0d0d0d;border:3px solid var(--gold-dark);box-shadow:inset 0 0 30px rgba(0,0,0,0.8)">
+        <div id="reel1" class="slot-reel">🍒</div>
+        <div id="reel2" class="slot-reel">🍋</div>
+        <div id="reel3" class="slot-reel">🍇</div>
+      </div>
+
+      <!-- Win lines indicator -->
+      <div class="flex justify-center gap-2 mb-4">
+        <span class="text-xs text-muted">▬ PAYLINE ▬</span>
+      </div>
+
+      <!-- Pay table -->
+      <div class="grid grid-cols-4 gap-2 mb-6 text-xs p-3 rounded-lg" style="background:rgba(255,215,0,0.05)">
+        <div class="text-muted">Simbol</div><div class="text-muted">3x</div><div class="text-muted">2x</div><div class="text-muted">Ods</div>
+        <div>🍒🍒🍒</div><div class="text-gold">✓</div><div class="text-gold">✓</div><div class="text-gold">5x</div>
+        <div>⭐⭐⭐</div><div class="text-gold">✓</div><div>-</div><div class="text-gold">20x</div>
+        <div>💎💎💎</div><div class="text-gold">✓</div><div>-</div><div class="text-gold">50x</div>
+        <div>7️⃣7️⃣7️⃣</div><div class="text-gold">✓</div><div>-</div><div class="text-gold">100x</div>
+        <div>🔔🔔🔔</div><div class="text-gold">✓</div><div class="text-gold">✓</div><div class="text-gold">8x</div>
+        <div>🍋🍋🍋</div><div class="text-gold">✓</div><div>-</div><div class="text-gold">3x</div>
+      </div>
+
+      <!-- Bet controls -->
+      <div class="flex items-center gap-3 justify-center mb-4">
+        <button class="btn-outline text-lg" style="width:40px;height:40px;padding:0" onclick="slotBetAdj(-1000)">−</button>
+        <div class="text-center">
+          <div class="text-xs text-muted mb-1">TARUHAN</div>
+          <input id="slotBet" type="number" class="input-field text-center font-mono text-gold text-lg" style="width:120px" value="10000" min="1000" step="1000">
+        </div>
+        <button class="btn-outline text-lg" style="width:40px;height:40px;padding:0" onclick="slotBetAdj(1000)">+</button>
+      </div>
+      <div class="flex gap-2 justify-center mb-2">
+        <button class="btn-outline text-xs py-1 px-2" onclick="document.getElementById('slotBet').value=5000">5K</button>
+        <button class="btn-outline text-xs py-1 px-2" onclick="document.getElementById('slotBet').value=10000">10K</button>
+        <button class="btn-outline text-xs py-1 px-2" onclick="document.getElementById('slotBet').value=25000">25K</button>
+        <button class="btn-outline text-xs py-1 px-2" onclick="document.getElementById('slotBet').value=50000">50K</button>
+        <button class="btn-outline text-xs py-1 px-2" onclick="document.getElementById('slotBet').value=100000">100K</button>
+      </div>
+
+      <!-- Spin button -->
+      <button id="slotSpinBtn" class="btn-gold w-full text-xl py-4 mt-2" onclick="slotSpin()" style="font-family:'Orbitron',monospace;letter-spacing:0.1em">
+        ▶ SPIN ◀
+      </button>
+      <div class="flex gap-2 mt-2">
+        <button class="btn-outline text-xs py-2 flex-1" id="autoSpinBtn" onclick="toggleAutoSpin()">AUTO SPIN</button>
+        <button class="btn-outline text-xs py-2 flex-1" onclick="slotMaxBet()">MAX BET</button>
+      </div>
+
+      <div id="slotResult" class="mt-4 text-xl font-bold min-h-8"></div>
+      <div class="mt-3 text-sm text-muted">Kredit: <span class="font-mono text-gold" id="slotBalance">Rp 0</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== WALLET ===== -->
+<div id="section-wallet" class="section">
+  <h1 class="font-display text-2xl text-gold-grad mb-6">💳 Dompet Digital</h1>
+  <div class="grid md:grid-cols-2 gap-6">
+    <!-- Balance card -->
+    <div>
+      <div class="glass-card p-6 mb-4 glow-anim" style="background:linear-gradient(135deg,rgba(255,215,0,0.1),rgba(184,134,11,0.05))">
+        <div class="text-xs text-muted uppercase tracking-widest mb-2">Saldo Tersedia</div>
+        <div class="font-mono text-4xl text-gold mb-4" id="walletBalance">Rp 0</div>
+        <div class="flex gap-3">
+          <button class="btn-gold flex-1" onclick="showModal('deposit')">⬆ TOP UP</button>
+          <button class="btn-outline flex-1" onclick="showModal('withdraw')">⬇ TARIK</button>
+        </div>
+      </div>
+      <div class="glass-card p-6">
+        <h3 class="font-bold text-gold mb-4 text-sm uppercase tracking-widest">📊 Statistik</h3>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-muted">Total Deposit</span>
+              <span class="font-mono text-gold" id="walStatDeposit">Rp 0</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="walStatDepositBar" style="width:0%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-muted">Total Kemenangan</span>
+              <span class="font-mono text-emerald-400" id="walStatWin">Rp 0</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:0%;background:linear-gradient(90deg,#006400,#00C851)" id="walStatWinBar"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="text-muted">Total Kekalahan</span>
+              <span class="font-mono text-red-400" id="walStatLose">Rp 0</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="width:0%;background:linear-gradient(90deg,#8B0000,#DC143C)" id="walStatLoseBar"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Transfer -->
+    <div>
+      <div class="glass-card p-6 mb-4">
+        <h3 class="font-bold text-gold mb-4 text-sm uppercase tracking-widest">🔄 Transfer Antar Pemain</h3>
+        <div class="space-y-3">
+          <div>
+            <div class="text-xs text-muted mb-1">ID Penerima</div>
+            <input id="transferTo" type="text" class="input-field" placeholder="Masukkan ID pemain...">
+          </div>
+          <div>
+            <div class="text-xs text-muted mb-1">Jumlah Transfer</div>
+            <input id="transferAmount" type="number" class="input-field" placeholder="Minimal Rp 10.000">
+          </div>
+          <div>
+            <div class="text-xs text-muted mb-1">Catatan (opsional)</div>
+            <input id="transferNote" type="text" class="input-field" placeholder="Catatan transfer...">
+          </div>
+          <button class="btn-gold w-full" onclick="doTransfer()">🔄 KIRIM SEKARANG</button>
+        </div>
+      </div>
+
+      <!-- VIP level -->
+      <div class="glass-card p-6">
+        <h3 class="font-bold text-gold mb-4 text-sm uppercase tracking-widest">👑 Level VIP</h3>
+        <div class="flex items-center gap-4 mb-4">
+          <div class="text-5xl">🥉</div>
+          <div>
+            <div class="text-lg font-bold text-gold" id="vipLevel">Bronze</div>
+            <div class="text-xs text-muted">Cashback 2% setiap minggu</div>
+          </div>
+        </div>
+        <div class="text-xs text-muted mb-2">Progress ke Silver</div>
+        <div class="progress-bar mb-2"><div class="progress-fill" id="vipProgress" style="width:30%"></div></div>
+        <div class="text-xs text-muted" id="vipProgressText">Deposit Rp 350.000 lagi untuk naik level</div>
+        <div class="mt-4 text-xs space-y-1">
+          <div class="flex justify-between"><span class="text-muted">🥉 Bronze</span><span>0 - 500K deposit</span></div>
+          <div class="flex justify-between"><span class="text-muted">🥈 Silver</span><span>500K - 2jt deposit</span></div>
+          <div class="flex justify-between"><span class="text-muted">🥇 Gold</span><span>2jt - 10jt deposit</span></div>
+          <div class="flex justify-between"><span class="text-muted">💎 Diamond</span><span>10jt+ deposit</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HISTORY ===== -->
+<div id="section-history" class="section">
+  <h1 class="font-display text-2xl text-gold-grad mb-6">📋 Riwayat Transaksi</h1>
+  <div class="flex gap-3 mb-4 flex-wrap">
+    <button class="btn-gold text-xs py-2 px-3" onclick="filterHistory('all')">Semua</button>
+    <button class="btn-outline text-xs py-2 px-3" onclick="filterHistory('win')">✅ Menang</button>
+    <button class="btn-outline text-xs py-2 px-3" onclick="filterHistory('lose')">❌ Kalah</button>
+    <button class="btn-outline text-xs py-2 px-3" onclick="filterHistory('deposit')">⬆ Deposit</button>
+    <button class="btn-outline text-xs py-2 px-3" onclick="filterHistory('withdraw')">⬇ Tarik</button>
+  </div>
+  <div class="glass-card overflow-hidden">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Waktu</th>
+          <th>Jenis</th>
+          <th>Game</th>
+          <th>Nominal</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="historyTable"></tbody>
+    </table>
+    <div id="historyEmpty" class="text-center p-8 text-muted hidden">Belum ada riwayat transaksi</div>
+  </div>
+</div>
+
+</main>
+
+<!-- ===== MODALS ===== -->
+<!-- Deposit Modal -->
+<div id="modal-deposit" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h2 class="font-display text-xl text-gold mb-6">⬆ Top Up Saldo</h2>
+    <div class="mb-4">
+      <div class="text-xs text-muted mb-1">Metode Pembayaran</div>
+      <select id="payMethod" class="input-field">
+        <option>Transfer Bank BCA</option>
+        <option>Transfer Bank BNI</option>
+        <option>Transfer Bank Mandiri</option>
+        <option>GoPay</option>
+        <option>OVO</option>
+        <option>Dana</option>
+        <option>QRIS</option>
+        <option>Pulsa Telkomsel</option>
+      </select>
+    </div>
+    <div class="mb-4">
+      <div class="text-xs text-muted mb-2">Pilih Nominal</div>
+      <div class="grid grid-cols-3 gap-2">
+        <button class="btn-outline text-sm py-2" onclick="setDepAmt(50000)">50K</button>
+        <button class="btn-outline text-sm py-2" onclick="setDepAmt(100000)">100K</button>
+        <button class="btn-outline text-sm py-2" onclick="setDepAmt(200000)">200K</button>
+        <button class="btn-outline text-sm py-2" onclick="setDepAmt(500000)">500K</button>
+        <button class="btn-outline text-sm py-2" onclick="setDepAmt(1000000)">1jt</button>
+        <button class="btn-outline text-sm py-2" onclick="setDepAmt(5000000)">5jt</button>
+      </div>
+    </div>
+    <div class="mb-4">
+      <div class="text-xs text-muted mb-1">Jumlah Deposit</div>
+      <input id="depositAmount" type="number" class="input-field" placeholder="Minimal Rp 10.000" value="100000">
+    </div>
+    <div id="depositBonus" class="mb-4 p-3 rounded-lg text-sm" style="background:rgba(0,200,81,0.1);border:1px solid rgba(0,200,81,0.3);color:#00C851">
+      🎁 Bonus Member Baru: +100% (Rp 100.000)
+    </div>
+    <div class="flex gap-3">
+      <button class="btn-gold flex-1" onclick="processDeposit()">✅ KONFIRMASI DEPOSIT</button>
+      <button class="btn-outline" onclick="closeModal('deposit')">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- Withdraw Modal -->
+<div id="modal-withdraw" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h2 class="font-display text-xl text-gold mb-6">⬇ Tarik Saldo</h2>
+    <div class="mb-4">
+      <div class="text-xs text-muted mb-1">Metode Penarikan</div>
+      <select class="input-field">
+        <option>Rekening BCA - 1234567890</option>
+        <option>Rekening BNI - 0987654321</option>
+        <option>GoPay - 081234567890</option>
+      </select>
+    </div>
+    <div class="mb-4">
+      <div class="text-xs text-muted mb-1">Jumlah Penarikan</div>
+      <input id="withdrawAmount" type="number" class="input-field" placeholder="Minimal Rp 50.000">
+    </div>
+    <div class="mb-4 p-3 rounded-lg text-sm text-muted" style="background:rgba(255,255,255,0.03)">
+      ⏱ Proses 1x24 jam kerja • Min. Rp 50.000 • Bebas biaya admin
+    </div>
+    <div class="flex gap-3">
+      <button class="btn-crimson flex-1" onclick="processWithdraw()">✅ AJUKAN PENARIKAN</button>
+      <button class="btn-outline" onclick="closeModal('withdraw')">Batal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== STATE =====================
+let state = {
+  balance: 500000,
+  totalDeposit: 500000,
+  totalWin: 0,
+  totalLose: 0,
+  gamesPlayed: 0,
+  history: [],
+  selectedBets: {},
+  baccRoadMap: [],
+  rouletteHistory: [],
+  baccBetChoice: null,
+  rouletteChoice: null,
+  rouletteChoiceType: null,
+  autoSpin: false,
+  autoSpinTimer: null
+};
+
+// BJ state
+let bjState = { deck:[], playerCards:[], dealerCards:[], phase:'idle', bet:0 };
+// Poker state
+let pokerState = { deck:[], playerCards:[], aiCards:[], community:[], phase:'idle', bet:0 };
+
+const formatRp = n => 'Rp ' + Math.floor(n).toLocaleString('id-ID');
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', () => {
+  updateBalanceUI();
+  renderWheel();
+  renderNumGrid();
+  renderRoulettNums();
+  renderDice(1,1);
+  renderMatches();
+  renderLeaderboard();
+  renderActivityFeed();
+  renderBaccRoadMap();
+  renderHistoryTable();
+  updateWalletUI();
+
+  // Ticker
+  const tickers = ['⚽ Man City 2-1 Arsenal','🏀 Lakers 98-95 Warriors','🏈 Chiefs menang','🎰 User Budi menang Rp 2.5jt dari Slot','🎡 Jackpot Spin: Rp 500K','💎 Diamond Member mendapat cashback'];
+  const ticker = document.getElementById('tickerContent');
+  [...tickers,...tickers].forEach(t => {
+    ticker.innerHTML += `<span class="ticker-item text-muted">📡 ${t}</span>`;
+  });
+
+  // Deposit amount update
+  document.getElementById('depositAmount').addEventListener('input', updateDepositBonus);
+});
+
+// ===================== NAV =====================
+function showSection(s) {
+  document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+  document.getElementById('section-'+s).classList.add('active');
+  document.getElementById('nav-'+s).classList.add('active');
+
+  // lazy init
+  if (s === 'wallet') updateWalletUI();
+  if (s === 'home') { updateBalanceUI(); renderHistoryTable(); }
+}
+
+document.getElementById('menuBtn').onclick = () => {
+  document.getElementById('sidebar').classList.toggle('open');
+};
+
+// ===================== BALANCE =====================
+function updateBalanceUI() {
+  const bal = formatRp(state.balance);
+  ['navBalance','statBalance','walletBalance','slotBalance'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = bal;
+  });
+  document.getElementById('statWin').textContent = formatRp(state.totalWin);
+  document.getElementById('statLose').textContent = formatRp(state.totalLose);
+  document.getElementById('statGames').textContent = state.gamesPlayed;
+}
+
+function updateWalletUI() {
+  document.getElementById('walletBalance').textContent = formatRp(state.balance);
+  document.getElementById('walStatDeposit').textContent = formatRp(state.totalDeposit);
+  document.getElementById('walStatWin').textContent = formatRp(state.totalWin);
+  document.getElementById('walStatLose').textContent = formatRp(state.totalLose);
+  const mx = Math.max(state.totalDeposit, state.totalWin, state.totalLose, 1);
+  document.getElementById('walStatDepositBar').style.width = (state.totalDeposit/mx*100)+'%';
+  document.getElementById('walStatWinBar').style.width = (state.totalWin/mx*100)+'%';
+  document.getElementById('walStatLoseBar').style.width = (state.totalLose/mx*100)+'%';
+  // VIP
+  let level='Bronze', icon='🥉', next=500000;
+  if (state.totalDeposit>=10000000){level='Diamond';icon='💎';next=0;}
+  else if (state.totalDeposit>=2000000){level='Gold';icon='🥇';next=10000000-state.totalDeposit;}
+  else if (state.totalDeposit>=500000){level='Silver';icon='🥈';next=2000000-state.totalDeposit;}
+  document.getElementById('vipLevel').textContent = icon+' '+level;
+  const pct = Math.min(100, state.totalDeposit/500000*100);
+  document.getElementById('vipProgress').style.width = pct+'%';
+  if (next>0) document.getElementById('vipProgressText').textContent = `Deposit ${formatRp(next)} lagi untuk naik level`;
+  else document.getElementById('vipProgressText').textContent = 'Anda sudah di level tertinggi!';
+}
+
+// ===================== TOAST =====================
+let toastTimer;
+function showToast(msg, type='info') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = ''; }, 3500);
+}
+
+// ===================== MODAL =====================
+function showModal(name) {
+  document.getElementById('modal-'+name).classList.remove('hidden');
+}
+function closeModal(name) {
+  document.getElementById('modal-'+name).classList.add('hidden');
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target===m) m.classList.add('hidden'); });
+});
+
+function setDepAmt(v) {
+  document.getElementById('depositAmount').value = v;
+  updateDepositBonus();
+}
+function updateDepositBonus() {
+  const v = +document.getElementById('depositAmount').value || 0;
+  const bonus = state.totalDeposit <= 500000 ? v : 0;
+  const el = document.getElementById('depositBonus');
+  if (bonus > 0) {
+    el.style.display = '';
+    el.textContent = '🎁 Bonus Member Baru: +100% (' + formatRp(bonus) + ')';
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+function processDeposit() {
+  const amt = +document.getElementById('depositAmount').value;
+  if (!amt || amt < 10000) { showToast('Minimal deposit Rp 10.000', 'info'); return; }
+  const bonus = state.totalDeposit <= 500000 ? amt : 0;
+  state.balance += amt + bonus;
+  state.totalDeposit += amt;
+  addHistory('deposit', 'Top Up', amt + bonus, 'success');
+  closeModal('deposit');
+  updateBalanceUI(); updateWalletUI();
+  showToast(`✅ Deposit berhasil! +${formatRp(amt+bonus)}`, 'win');
+}
+
+function processWithdraw() {
+  const amt = +document.getElementById('withdrawAmount').value;
+  if (!amt || amt < 50000) { showToast('Minimal penarikan Rp 50.000', 'info'); return; }
+  if (amt > state.balance) { showToast('Saldo tidak mencukupi', 'lose'); return; }
+  state.balance -= amt;
+  addHistory('withdraw', 'Penarikan', -amt, 'pending');
+  closeModal('withdraw');
+  updateBalanceUI(); updateWalletUI();
+  showToast(`✅ Penarikan ${formatRp(amt)} sedang diproses`, 'info');
+}
+
+function doTransfer() {
+  const to = document.getElementById('transferTo').value.trim();
+  const amt = +document.getElementById('transferAmount').value;
+  if (!to) { showToast('Masukkan ID penerima', 'info'); return; }
+  if (!amt || amt < 10000) { showToast('Minimal transfer Rp 10.000', 'info'); return; }
+  if (amt > state.balance) { showToast('Saldo tidak mencukupi', 'lose'); return; }
+  state.balance -= amt;
+  addHistory('transfer', 'Transfer ke '+to, -amt, 'success');
+  updateBalanceUI(); updateWalletUI();
+  showToast(`✅ Transfer ${formatRp(amt)} ke ${to} berhasil!`, 'info');
+  document.getElementById('transferTo').value = '';
+  document.getElementById('transferAmount').value = '';
+}
+
+// ===================== HISTORY =====================
+function addHistory(type, game, amount, status) {
+  state.history.unshift({ time: new Date(), type, game, amount, status });
+  if (type === 'game') {
+    state.gamesPlayed++;
+    if (amount > 0) state.totalWin += amount;
+    else state.totalLose += Math.abs(amount);
+  }
+  renderHistoryTable();
+  updateBalanceUI();
+}
+
+let histFilter = 'all';
+function filterHistory(f) { histFilter = f; renderHistoryTable(); }
+function renderHistoryTable() {
+  const tb = document.getElementById('historyTable');
+  let rows = state.history;
+  if (histFilter !== 'all') {
+    if (histFilter === 'win') rows = rows.filter(r => r.type==='game' && r.amount>0);
+    else if (histFilter === 'lose') rows = rows.filter(r => r.type==='game' && r.amount<0);
+    else rows = rows.filter(r => r.type===histFilter);
+  }
+  document.getElementById('historyEmpty').classList.toggle('hidden', rows.length > 0);
+  tb.innerHTML = rows.slice(0,50).map(r => {
+    const t = r.time.toLocaleTimeString('id-ID');
+    const badge = r.amount > 0 ? `<span style="color:#00C851">+${formatRp(r.amount)}</span>` : `<span style="color:#DC143C">${formatRp(r.amount)}</span>`;
+    const statusMap = { success:'<span style="color:#00C851">✅ Sukses</span>', pending:'<span style="color:#FFD700">⏳ Proses</span>', lose:'<span style="color:#DC143C">❌ Kalah</span>' };
+    return `<tr><td class="text-muted text-xs">${t}</td><td>${r.type}</td><td>${r.game}</td><td class="font-mono">${badge}</td><td>${statusMap[r.status]||r.status}</td></tr>`;
+  }).join('');
+}
+
+// ===================== LEADERBOARD =====================
+const players = [
+  {n:'Budi***',w:12500000},{n:'Siti***',w:8750000},{n:'Ahmad***',w:6200000},
+  {n:'Dewi***',w:4800000},{n:'Reza***',w:3100000}
+];
+function renderLeaderboard() {
+  const medals = ['🥇','🥈','🥉','4','5'];
+  document.getElementById('leaderboardTb').innerHTML = players.map((p,i) =>
+    `<tr><td>${medals[i]}</td><td>${p.n}</td><td class="font-mono text-gold">${formatRp(p.w)}</td></tr>`
+  ).join('');
+}
+
+function renderActivityFeed() {
+  const acts = [
+    {icon:'🎰',msg:'Ahmad*** menang Rp 1.250.000 di Slot',t:'2 menit lalu'},
+    {icon:'🎡',msg:'Budi*** menang Rp 500.000 dari Spin',t:'5 menit lalu'},
+    {icon:'⚽',msg:'Siti*** menang taruhan Arsenal',t:'8 menit lalu'},
+    {icon:'🃏',msg:'Reza*** menang Blackjack Rp 300.000',t:'12 menit lalu'},
+    {icon:'💎',msg:'Dewi*** naik ke level Gold VIP',t:'15 menit lalu'},
+  ];
+  document.getElementById('activityFeed').innerHTML = acts.map(a =>
+    `<div class="flex items-start gap-3"><span class="text-xl">${a.icon}</span><div><div class="text-sm">${a.msg}</div><div class="text-xs text-muted">${a.t}</div></div></div>`
+  ).join('');
+}
+
+// ===================== SPIN WHEEL =====================
+const wheelSegments = [
+  {label:'LOSE',color:'#8B0000',mult:0},
+  {label:'1.5x',color:'#B8860B',mult:1.5},
+  {label:'LOSE',color:'#5C0000',mult:0},
+  {label:'2x',color:'#DAA520',mult:2},
+  {label:'LOSE',color:'#8B0000',mult:0},
+  {label:'3x',color:'#FFD700',mult:3},
+  {label:'LOSE',color:'#6B0000',mult:0},
+  {label:'5x',color:'#FFF0A0',mult:5},
+  {label:'LOSE',color:'#7B0000',mult:0},
+  {label:'JACKPOT',color:'#FF4500',mult:10},
+];
+let wheelAngle = 0, wheelSpinning = false;
+
+function renderWheel() {
+  const c = document.getElementById('wheelCanvas');
+  const ctx = c.getContext('2d');
+  const cx = c.width/2, cy = c.height/2, r = cx-4;
+  const slice = 2*Math.PI/wheelSegments.length;
+  ctx.clearRect(0,0,c.width,c.height);
+  wheelSegments.forEach((seg,i) => {
+    const a = i*slice + wheelAngle;
+    ctx.beginPath();
+    ctx.moveTo(cx,cy);
+    ctx.arc(cx,cy,r,a,a+slice);
+    ctx.closePath();
+    ctx.fillStyle = seg.color;
+    ctx.fill();
+    ctx.strokeStyle = '#FFD700';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(a+slice/2);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 13px Rajdhani';
+    ctx.textAlign = 'right';
+    ctx.fillText(seg.label, r-10, 5);
+    ctx.restore();
+  });
+  // Center circle
+  ctx.beginPath();
+  ctx.arc(cx,cy,20,0,2*Math.PI);
+  ctx.fillStyle = '#FFD700';
+  ctx.fill();
+  ctx.strokeStyle = '#000';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+function spinWheel() {
+  if (wheelSpinning) return;
+  const bet = +document.getElementById('spinBet').value;
+  if (!bet || bet < 1000) { showToast('Minimal taruhan Rp 1.000', 'info'); return; }
+  if (bet > state.balance) { showToast('Saldo tidak mencukupi!', 'lose'); return; }
+  state.balance -= bet;
+  updateBalanceUI();
+  wheelSpinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('spinResult').textContent = '';
+
+  const totalSpins = (5 + Math.random()*5) * 2 * Math.PI;
+  const dur = 4000, start = performance.now();
+  const startAngle = wheelAngle;
+
+  function frame(now) {
+    const t = Math.min(1, (now-start)/dur);
+    const ease = 1-Math.pow(1-t,3);
+    wheelAngle = startAngle + totalSpins*ease;
+    renderWheel();
+    if (t < 1) { requestAnimationFrame(frame); return; }
+
+    // Determine winner (pointer is at top = -π/2)
+    const slice = 2*Math.PI/wheelSegments.length;
+    const norm = ((-wheelAngle % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI);
+    const idx = Math.floor(norm/slice) % wheelSegments.length;
+    const seg = wheelSegments[idx];
+
+    wheelSpinning = false;
+    document.getElementById('spinBtn').disabled = false;
+
+    const win = Math.floor(bet * seg.mult);
+    if (seg.mult > 0) {
+      state.balance += win;
+      addHistory('game', 'Spin Wheel', win - bet, 'success');
+      showToast(`🎉 ${seg.label}! Menang ${formatRp(win)}!`, 'win');
+      document.getElementById('spinResult').innerHTML = `<span style="color:#00C851">🏆 ${seg.label} — +${formatRp(win)}</span>`;
+    } else {
+      addHistory('game', 'Spin Wheel', -bet, 'lose');
+      showToast(`😔 Tidak menang. Coba lagi!`, 'lose');
+      document.getElementById('spinResult').innerHTML = `<span style="color:#DC143C">😔 Tidak menang (-${formatRp(bet)})</span>`;
+    }
+    updateBalanceUI();
+  }
+  requestAnimationFrame(frame);
+}
+
+// ===================== LOTERE =====================
+function lotereNext(i) {
+  const val = document.getElementById('lot'+i).value;
+  if (val.length >= 1 && i < 3) document.getElementById('lot'+(i+1)).focus();
+}
+function lotereRandom() {
+  for (let i=0;i<4;i++) document.getElementById('lot'+i).value = Math.floor(Math.random()*10);
+}
+function buyLotere() {
+  const nums = [0,1,2,3].map(i => document.getElementById('lot'+i).value);
+  if (nums.some(n => n === '')) { showToast('Lengkapi 4 angka!', 'info'); return; }
+  const bet = +document.getElementById('lotereBet').value;
+  if (!bet || bet < 5000) { showToast('Minimal taruhan Rp 5.000', 'info'); return; }
+  if (bet > state.balance) { showToast('Saldo tidak mencukupi!', 'lose'); return; }
+  state.balance -= bet;
+
+  const drawn = [0,1,2,3].map(() => Math.floor(Math.random()*10));
+  const pick = nums.join('');
+  const draw = drawn.join('');
+
+  let match = 0, mult = 0;
+  if (pick === draw) { match = 4; mult = 3000; }
+  else if (pick.slice(1) === draw.slice(1)) { match = 3; mult = 400; }
+  else if (pick.slice(2) === draw.slice(2)) { match = 2; mult = 70; }
+
+  const win = Math.floor(bet * mult);
+  if (win > 0) {
+    state.balance += win;
+    addHistory('game', 'Lotere 4D', win - bet, 'success');
+    showToast(`🎉 ${match}D Cocok! Menang ${formatRp(win)}!`, 'win');
+    document.getElementById('lotereResult').innerHTML = `<span style="color:#00C851">🎲 Keluar: ${draw} — Menang ${formatRp(win)}!</span>`;
+  } else {
+    addHistory('game', 'Lotere 4D', -bet, 'lose');
+    document.getElementById('lotereResult').innerHTML = `<span style="color:#DC143C">🎲 Keluar: ${draw} — Tidak cocok</span>`;
+    showToast(`Angka keluar: ${draw}. Tidak cocok.`, 'lose');
+  }
+  updateBalanceUI();
+}
+
+// ===================== NUM GRID =====================
+let selectedNum = null;
+function renderNumGrid() {
+  const grid = document.getElementById('numGrid');
+  grid.innerHTML = '';
+  for (let i=1;i<=100;i++) {
+    const btn = document.createElement('button');
+    btn.textContent = i;
+    btn.className = 'roulette-number text-xs';
+    btn.style.background = i%2===0 ? 'rgba(220,20,60,0.2)' : 'rgba(26,26,46,0.8)';
+    btn.onclick = () => {
+      document.querySelectorAll('#numGrid .roulette-number').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedNum = i;
+      document.getElementById('guessInput').value = i;
+    };
+    grid.appendChild(btn);
+  }
+}
+
+function playGuess() {
+  const guess = +document.getElementById('guessInput').value;
+  const bet = +document.getElementById('guessBet').value;
+  if (!guess || guess < 1 || guess > 100) { showToast('Pilih angka 1-100', 'info'); return; }
+  if (!bet || bet < 1000) { showToast('Minimal taruhan Rp 1.000', 'info'); return; }
+  if (bet > state.balance) { showToast('Saldo tidak mencukupi!', 'lose'); return; }
+  state.balance -= bet;
+  const answer = Math.floor(Math.random()*100)+1;
+  if (answer === guess) {
+    const win = bet*10;
+    state.balance += win;
+    addHistory('game', 'Tebak Angka', win-bet, 'success');
+    showToast(`🎉 BENAR! Angkanya ${answer}! Menang ${formatRp(win)}!`, 'win');
+    document.getElementById('guessResult').innerHTML = `<span style="color:#00C851">🎯 Benar! Angka: ${answer} — +${formatRp(win-bet)}</span>`;
+  } else {
+    addHistory('game', 'Tebak Angka', -bet, 'lose');
+    const hint = answer < guess ? '📉 Terlalu besar!' : '📈 Terlalu kecil!';
+    showToast(`😔 Salah! Jawabannya ${answer}. ${hint}`, 'lose');
+    document.getElementById('guessResult').innerHTML = `<span style="color:#DC143C">❌ Salah! Angka: ${answer} — ${hint}</span>`;
+  }
+  updateBalanceUI();
+}
+
+// ===================== DADU =====================
+function renderDice(v1, v2) {
+  ['dice1','dice2'].forEach((id,i) => {
+    const val = i===0?v1:v2;
+    const el = document.getElementById(id);
+    const dots = getDotLayout(val);
+    el.innerHTML = `<div style="display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);width:100%;height:100%;gap:4px">${dots}</div>`;
+  });
+}
+function getDotLayout(v) {
+  const pos = {
+    1:[[1,1]],2:[[0,0],[2,2]],3:[[0,0],[1,1],[2,2]],
+    4:[[0,0],[0,2],[2,0],[2,2]],5:[[0,0],[0,2],[1,1],[2,0],[2,2]],
+    6:[[0,0],[0,2],[1,0],[1,2],[2,0],[2,2]]
+  };
+  let cells = Array(9).fill('<div></div>');
+  (pos[v]||[]).forEach(([r,c]) => { cells[r*3+c] = '<div class="dot"></div>'; });
+  return cells.join('');
+}
+function rollDice() {
+  const bet = +document.getElementById('diceBet').value;
+  const type = document.getElementById('diceBetType').value;
+  if (!bet || bet < 1000) { showToast('Minimal taruhan Rp 1.000', 'info'); return; }
+  if (bet > state.balance) { showToast('Saldo tidak mencukupi!', 'lose'); return; }
+  state.balance -= bet;
+
+  const d1 = Math.ceil(Math.random()*6), d2 = Math.ceil(Math.random()*6);
+  const sum = d1+d2;
+  renderDice(d1,d2);
+
+  let win = false, mult = 0;
+  if (type==='ganjil' && sum%2!==0) { win=true; mult=2; }
+  else if (type==='genap' && sum%2===0) { win=true; mult=2; }
+  else if (type==='besar' && sum>=8) { win=true; mult=2.5; }
+  else if (type==='kecil' && sum<8) { win=true; mult=2.5; }
+  else if (type==='double' && d1===d2) { win=true; mult=5; }
+
+  if (win) {
+    const w = Math.floor(bet*mult);
+    state.balance += w;
+    addHistory('game', 'Tebak Dadu', w-bet, 'success');
+    showToast(`🎲 Menang! ${d1}+${d2}=${sum} — +${formatRp(w-bet)}`, 'win');
+    document.getElementById('diceResult').innerHTML = `<span style="color:#00C851">🎲 ${d1}+${d2}=${sum} — Menang ${formatRp(w)}!</span>`;
+  } else {
+    addHistory('game', 'Tebak Dadu', -bet, 'lose');
+    showToast(`🎲 Kalah! ${d1}+${d2}=${sum}`, 'lose');
+    document.getElementById('diceResult').innerHTML = `<span style="color:#DC143C">🎲 ${d1}+${d2}=${sum} — Kalah</span>`;
+  }
+  updateBalanceUI();
+}
+
+// ===================== BLACKJACK =====================
+function makeDeck() {
+  const suits=['♠','♥','♦','♣'], vals=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+  const deck=[];
+  suits.forEach(s=>vals.forEach(v=>deck.push({s,v})));
+  // shuffle
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+  return deck;
+}
+function cardVal(card) {
+  if (['J','Q','K'].includes(card.v)) return 10;
+  if (card.v==='A') return 11;
+  return +card.v;
+}
+function handVal(cards) {
+  let total = cards.reduce((s,c)=>s+cardVal(c),0);
+  let aces = cards.filter(c=>c.v==='A').length;
+  while (total > 21 && aces > 0) { total -= 10; aces--; }
+  return total;
+}
+function renderCard(card, faceDown=false) {
+  const isRed = ['♥','♦'].includes(card.s);
+  if (faceDown) return `<div class="playing-card back"><span>🂠</span></div>`;
+  return `<div class="playing-card ${isRed?'red':''}"><div style="font-size:0.7rem;line-height:1">${card.v}</div><div>${card.s}</div></div>`;
+}
+function bjRender(hideDealer=false) {
+  document.getElementById('playerCards').innerHTML = bjState.playerCards.map(c=>renderCard(c)).join('');
+  document.getElementById('dealerCards').innerHTML = hideDealer
+    ? renderCard(bjState.dealerCards[0]) + renderCard(bjState.dealerCards[1], true)
+    : bjState.dealerCards.map(c=>renderCard(c)).join('');
+  document.getElementById('playerScore').textContent = 'Nilai: '+handVal(bjState.playerCards);
+  document.getElementById('dealerScore').textContent = hideDealer ? 'Nilai: ?' : 'Nilai: '+handVal(bjState.dealerCards);
+}
+function bjDeal() {
+  const bet = +document.getElementById('bjBet').value;
+  if (!bet||bet<1000){showToast('Minimal taruhan Rp 1.000','info');return;}
+  if (bet>state.balance){showToast('Saldo tidak mencukupi!','lose');return;}
+  state.balance -= bet;
+  bjState = { deck:makeDeck(), playerCards:[], dealerCards:[], phase:'playing', bet };
+  bjState.playerCards.push(bjState.deck.pop(), bjState.deck.pop());
+  bjState.dealerCards.push(bjState.deck.pop(), bjState.deck.pop());
+  bjRender(true);
+  document.getElementById('bjDealBtn').classList.add('hidden');
+  document.getElementById('bjHitBtn').classList.remove('hidden');
+  document.getElementById('bjStandBtn').classList.remove('hidden');
+  document.getElementById('bjDoubleBtn').classList.remove('hidden');
+  document.getElementById('bjStatus').textContent = '';
+  updateBalanceUI();
+  if (handVal(bjState.playerCards)===21) bjStand();
+}
+function bjHit() {
+  bjState.playerCards.push(bjState.deck.pop());
+  bjRender(true);
+  if (handVal(bjState.playerCards) > 21) bjEnd('bust');
+}
+function bjStand() {
+  while (handVal(bjState.dealerCards) < 17) bjState.dealerCards.push(bjState.deck.pop());
+  bjRender(false);
+  const pv = handVal(bjState.playerCards), dv = handVal(bjState.dealerCards);
+  if (pv > 21) bjEnd('bust');
+  else if (dv > 21 || pv > dv) bjEnd('win');
+  else if (pv === dv) bjEnd('push');
+  else bjEnd('lose');
+}
+function bjDouble() {
+  if (bjState.bet > state.balance) { showToast('Saldo tidak cukup untuk double!','lose'); return; }
+  state.balance -= bjState.bet;
+  bjState.bet *= 2;
+  bjState.playerCards.push(bjState.deck.pop());
+  bjRender(true);
+  updateBalanceUI();
+  if (handVal(bjState.playerCards)>21) bjEnd('bust'); else bjStand();
+}
+function bjEnd(result) {
+  bjRender(false);
+  ['bjHitBtn','bjStandBtn','bjDoubleBtn'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById('bjDealBtn').classList.remove('hidden');
+  let msg='', win=0;
+  const pv=handVal(bjState.playerCards);
+  if (result==='bust') { msg='💥 Bust! Kartu melebihi 21'; win=0; }
+  else if (result==='win') {
+    const isBlackjack = pv===21 && bjState.playerCards.length===2;
+    win = isBlackjack ? Math.floor(bjState.bet*2.5) : bjState.bet*2;
+    msg = isBlackjack ? '🃏 BLACKJACK! +'+formatRp(win) : '🏆 Menang! +'+formatRp(win);
+  }
+  else if (result==='push') { win=bjState.bet; msg='🤝 Seri! Taruhan dikembalikan'; }
+  else { msg='😔 Kalah! Dealer menang'; win=0; }
+  state.balance += win;
+  const net = win - (result==='bust'||result==='lose' ? bjState.bet : (result==='push'?0:bjState.bet));
+  addHistory('game','Blackjack', result==='win'?win-bjState.bet:(result==='push'?0:-bjState.bet), result==='lose'||result==='bust'?'lose':'success');
+  document.getElementById('bjStatus').innerHTML = `<span style="color:${win>bjState.bet?'#00C851':win===0?'#DC143C':'#FFD700'}">${msg}</span>`;
+  showToast(msg, result==='win'?'win':(result==='push'?'info':'lose'));
+  updateBalanceUI();
+}
+
+function switchCardGame(g) {
+  document.getElementById('bj-game').classList.toggle('hidden', g!=='blackjack');
+  document.getElementById('poker-game').classList.toggle('hidden', g!=='poker');
+  document.getElementById('tabBJ').className = g==='blackjack'?'btn-gold':'btn-outline';
+  document.getElementById('tabPoker').className = g==='poker'?'btn-gold':'btn-outline';
+}
+
+// ===================== POKER =====================
+const handRanks = ['High Card','One Pair','Two Pair','Three of a Kind','Straight','Flush','Full House','Four of a Kind','Straight Flush','Royal Flush'];
+function evalHand(cards) {
+  // Simple evaluator
+  const vals = cards.map(c=>['2','3','4','5','6','7','8','9','10','J','Q','K','A'].indexOf(c.v)+2);
+  const suits = cards.map(c=>c.s);
+  const counts = {};
+  vals.forEach(v=>counts[v]=(counts[v]||0)+1);
+  const freqs = Object.values(counts).sort((a,b)=>b-a);
+  const isFlush = suits.every(s=>s===suits[0]);
+  const sorted = [...new Set(vals)].sort((a,b)=>a-b);
+  const isStr = sorted.length===5 && sorted[4]-sorted[0]===4;
+  if (isFlush && isStr && sorted[0]===10) return 9;
+  if (isFlush && isStr) return 8;
+  if (freqs[0]===4) return 7;
+  if (freqs[0]===3&&freqs[1]===2) return 6;
+  if (isFlush) return 5;
+  if (isStr) return 4;
+  if (freqs[0]===3) return 3;
+  if (freqs[0]===2&&freqs[1]===2) return 2;
+  if (freqs[0]===2) return 1;
+  return 0;
+}
+function pokerDeal() {
+  const bet = +document.getElementById('pokerBet').value;
+  if (!bet||bet<1000){showToast('Minimal taruhan Rp 1.000','info');return;}
+  if (bet>state.balance){showToast('Saldo tidak mencukupi!','lose');return;}
+  const deck = makeDeck();
+  pokerState = {deck, playerCards:[deck.pop(),deck.pop()], aiCards:[deck.pop(),deck.pop()], community:[deck.pop(),deck.pop(),deck.pop(),deck.pop(),deck.pop()], bet, phase:'playing'};
+  state.balance -= bet; updateBalanceUI();
+  document.getElementById('communityCards').innerHTML = pokerState.community.map(c=>renderCard(c)).join('');
+  document.getElementById('pokerPlayerCards').innerHTML = pokerState.playerCards.map(c=>renderCard(c)).join('');
+  document.getElementById('pokerAICards').innerHTML = pokerState.aiCards.map(()=>'<div class="playing-card back">🂠</div>').join('');
+  document.getElementById('pokerHandRank').textContent = '';
+  document.getElementById('pokerAIRank').textContent = '';
+  document.getElementById('pokerStatus').textContent = '';
+  document.getElementById('pokerCallBtn').classList.remove('hidden');
+  document.getElementById('pokerFoldBtn').classList.remove('hidden');
+}
+function pokerCall() {
+  if (pokerState.bet > state.balance) { showToast('Saldo tidak cukup!','lose'); return; }
+  state.balance -= pokerState.bet; updateBalanceUI();
+  pokerReveal();
+}
+function pokerFold() {
+  document.getElementById('pokerCallBtn').classList.add('hidden');
+  document.getElementById('pokerFoldBtn').classList.add('hidden');
+  addHistory('game','Poker',-pokerState.bet,'lose');
+  document.getElementById('pokerStatus').innerHTML = '<span style="color:#DC143C">😔 Anda Fold. Taruhan hilang.</span>';
+  showToast('Anda fold. Taruhan pertama hilang.','lose');
+  updateBalanceUI();
+}
+function pokerReveal() {
+  document.getElementById('pokerCallBtn').classList.add('hidden');
+  document.getElementById('pokerFoldBtn').classList.add('hidden');
+  const pHand = [...pokerState.playerCards,...pokerState.community];
+  const aHand = [...pokerState.aiCards,...pokerState.community];
+  const pRank = evalHand(pHand), aRank = evalHand(aHand);
+  document.getElementById('pokerAICards').innerHTML = pokerState.aiCards.map(c=>renderCard(c)).join('');
+  document.getElementById('pokerHandRank').textContent = '🃏 '+handRanks[pRank];
+  document.getElementById('pokerAIRank').textContent = '🤖 '+handRanks[aRank];
+  const totalPot = pokerState.bet * 2;
+  if (pRank > aRank) {
+    state.balance += totalPot * 2;
+    addHistory('game','Poker', totalPot,'success');
+    document.getElementById('pokerStatus').innerHTML = `<span style="color:#00C851">🏆 Anda Menang! +${formatRp(totalPot)}</span>`;
+    showToast(`🃏 Poker WIN! ${handRanks[pRank]} vs ${handRanks[aRank]}. +${formatRp(totalPot)}`,'win');
+  } else if (pRank === aRank) {
+    state.balance += totalPot;
+    addHistory('game','Poker',0,'success');
+    document.getElementById('pokerStatus').innerHTML = `<span style="color:#FFD700">🤝 Seri! Pot dikembalikan</span>`;
+    showToast('🃏 Poker SERI!','info');
+  } else {
+    addHistory('game','Poker',-totalPot,'lose');
+    document.getElementById('pokerStatus').innerHTML = `<span style="color:#DC143C">😔 AI Menang! ${handRanks[aRank]} beats ${handRanks[pRank]}</span>`;
+    showToast(`🃏 AI menang! ${handRanks[aRank]}`,'lose');
+  }
+  updateBalanceUI();
+}
+
+// ===================== SPORTSBOOK =====================
+const matches = [
+  {id:1,sport:'football',home:'Manchester City',away:'Arsenal',time:'Live 68\'',scoreH:2,scoreA:1,oddsH:1.85,oddsD:3.4,oddsA:3.9},
+  {id:2,sport:'football',home:'Real Madrid',away:'Barcelona',time:'Malam 21:00',scoreH:null,scoreA:null,oddsH:2.1,oddsD:3.2,oddsA:3.3},
+  {id:3,sport:'basketball',home:'LA Lakers',away:'Golden State',time:'Live Q3',scoreH:88,scoreA:92,oddsH:2.2,oddsD:null,oddsA:1.65},
+  {id:4,sport:'tennis',home:'Djokovic',away:'Alcaraz',time:'Besok 14:00',scoreH:null,scoreA:null,oddsH:1.7,oddsD:null,oddsA:2.1},
+  {id:5,sport:'boxing',home:'Tyson Fury',away:'Anthony Joshua',time:'Sabtu 20:00',scoreH:null,scoreA:null,oddsH:1.55,oddsD:18,oddsA:2.45},
+  {id:6,sport:'football',home:'PSG',away:'Bayern Munich',time:'Rabu 02:00',scoreH:null,scoreA:null,oddsH:2.4,oddsD:3.5,oddsA:2.9},
+];
+let activeSportFilter = 'all', selectedOdds = {};
+
+function filterSport(f) { activeSportFilter = f; renderMatches(); }
+function renderMatches() {
+  const list = document.getElementById('matchList');
+  const filtered = activeSportFilter==='all' ? matches : matches.filter(m=>m.sport===activeSportFilter);
+  list.innerHTML = filtered.map(m => {
+    const isLive = m.time.includes('Live');
+    return `<div class="glass-card p-4">
+      <div class="flex justify-between items-center mb-3">
+        <div class="flex items-center gap-2">
+          ${isLive?'<span class="live-badge">LIVE</span>':''}
+          <span class="text-xs text-muted">${m.time}</span>
+        </div>
+        <span class="text-xs text-muted uppercase">${m.sport}</span>
+      </div>
+      <div class="flex justify-between items-center mb-4">
+        <div class="text-center flex-1">
+          <div class="font-bold">${m.home}</div>
+          ${m.scoreH!==null?`<div class="font-mono text-2xl text-gold">${m.scoreH}</div>`:''}
+        </div>
+        <div class="text-muted px-4 text-lg">VS</div>
+        <div class="text-center flex-1">
+          <div class="font-bold">${m.away}</div>
+          ${m.scoreA!==null?`<div class="font-mono text-2xl text-gold">${m.scoreA}</div>`:''}
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div class="odds-btn ${selectedOdds[m.id+'_H']?'selected':''}" onclick="selectOdds(${m.id},'H',${m.oddsH},'${m.home}')">
+          <div class="text-xs text-muted">1</div><div class="font-bold text-gold">${m.oddsH}</div>
+        </div>
+        ${m.oddsD?`<div class="odds-btn ${selectedOdds[m.id+'_D']?'selected':''}" onclick="selectOdds(${m.id},'D',${m.oddsD},'Seri')">
+          <div class="text-xs text-muted">X</div><div class="font-bold text-gold">${m.oddsD}</div>
+        </div>`:'<div class="odds-btn opacity-30"><div class="text-xs text-muted">X</div><div class="text-muted">-</div></div>'}
+        <div class="odds-btn ${selectedOdds[m.id+'_A']?'selected':''}" onclick="selectOdds(${m.id},'A',${m.oddsA},'${m.away}')">
+          <div class="text-xs text-muted">2</div><div class="font-bold text-gold">${m.oddsA}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectOdds(matchId, choice, odds, label) {
+  const key = matchId+'_'+choice;
+  if (selectedOdds[key]) { delete selectedOdds[key]; }
+  else {
+    ['H','D','A'].forEach(c => delete selectedOdds[matchId+'_'+c]);
+    selectedOdds[key] = { odds, label, matchId };
+  }
+  renderMatches();
+  renderBetSlip();
+}
+function renderBetSlip() {
+  const items = Object.values(selectedOdds);
+  const slipEl = document.getElementById('betSlipItems');
+  if (items.length === 0) {
+    slipEl.innerHTML = '<div class="text-center text-muted text-sm py-4">Pilih odds dari pertandingan</div>';
+    document.getElementById('potentialWin').textContent = 'Rp 0';
+    return;
+  }
+  const match = matches.find(m=>m.id===items[0].matchId);
+  slipEl.innerHTML = items.map(it => `
+    <div class="p-2 rounded text-sm" style="background:rgba(255,215,0,0.08)">
+      <div class="text-muted text-xs">${match?.home} vs ${match?.away}</div>
+      <div class="flex justify-between"><span>${it.label}</span><span class="text-gold font-bold">${it.odds}x</span></div>
+    </div>`).join('');
+  updatePotential();
+}
+function updatePotential() {
+  const items = Object.values(selectedOdds);
+  const totalOdds = items.reduce((acc,it)=>acc*it.odds,1);
+  const amt = +document.getElementById('sportBetAmount').value||0;
+  document.getElementById('potentialWin').textContent = formatRp(amt*totalOdds);
+}
+document.getElementById('sportBetAmount').addEventListener('input', updatePotential);
+
+function placeSportBet() {
+  const items = Object.values(selectedOdds);
+  if (items.length === 0) { showToast('Pilih pertandingan dan odds terlebih dahulu', 'info'); return; }
+  const amt = +document.getElementById('sportBetAmount').value;
+  if (!amt||amt<1000) { showToast('Minimal taruhan Rp 1.000','info'); return; }
+  if (amt > state.balance) { showToast('Saldo tidak mencukupi!','lose'); return; }
+  state.balance -= amt;
+  const totalOdds = items.reduce((acc,it)=>acc*it.odds,1);
+  const win = Math.random() < 0.45; // 45% win rate
+  if (win) {
+    const winAmt = Math.floor(amt * totalOdds);
+    state.balance += winAmt;
+    addHistory('game','Sportsbook', winAmt-amt,'success');
+    showToast(`⚽ Taruhan menang! +${formatRp(winAmt-amt)}`,'win');
+  } else {
+    addHistory('game','Sportsbook', -amt,'lose');
+    showToast(`⚽ Taruhan kalah. Semangat!`,'lose');
+  }
+  selectedOdds = {};
+  renderMatches(); renderBetSlip(); updateBalanceUI();
+}
+
+// ===================== BACCARAT =====================
+function selectBaccBet(choice) {
+  state.baccBetChoice = choice;
+  ['betBanker','betTie','betPlayer'].forEach(id=>document.getElementById(id).classList.remove('selected'));
+  document.getElementById('bet'+choice.charAt(0).toUpperCase()+choice.slice(1)).classList.add('selected');
+}
+function baccCardVal(c) {
+  if (['J','Q','K','10'].includes(c.v)) return 0;
+  if (c.v==='A') return 1;
+  return +c.v;
+}
+function baccHandVal(cards) { return cards.reduce((s,c)=>s+baccCardVal(c),0) % 10; }
+
+function playBaccarat() {
+  if (!state.baccBetChoice) { showToast('Pilih Player, Banker, atau Seri!','info'); return; }
+  const bet = +document.getElementById('baccBet').value;
+  if (!bet||bet<1000) { showToast('Minimal taruhan Rp 1.000','info'); return; }
+  if (bet>state.balance) { showToast('Saldo tidak mencukupi!','lose'); return; }
+  state.balance -= bet;
+  const deck = makeDeck();
+  const banker = [deck.pop(),deck.pop()];
+  const player = [deck.pop(),deck.pop()];
+  const bv = baccHandVal(banker), pv = baccHandVal(player);
+  document.getElementById('bankerCards').innerHTML = banker.map(c=>renderCard(c)).join('');
+  document.getElementById('baccPlayerCards').innerHTML = player.map(c=>renderCard(c)).join('');
+  document.getElementById('bankerScore').textContent = bv;
+  document.getElementById('baccPlayerScore').textContent = pv;
+
+  let winner = bv>pv?'banker':bv<pv?'player':'tie';
+  const oddsMap = {banker:0.95, player:1, tie:8};
+  const choice = state.baccBetChoice;
+  const won = winner===choice;
+  let win = 0;
+  if (won) { win = Math.floor(bet*(1+oddsMap[choice])); state.balance += win; }
+  const winStr = won?`+${formatRp(win-bet)}`:`-${formatRp(bet)}`;
+  const msg = winner==='tie'?'🤝 SERI!':winner==='banker'?'🏦 BANKER MENANG':'👤 PLAYER MENANG';
+  document.getElementById('baccResult').innerHTML = `<span style="color:${won?'#00C851':'#DC143C'}">${msg} ${winStr}</span>`;
+  addHistory('game','Baccarat',won?win-bet:-bet,won?'success':'lose');
+  state.baccRoadMap.push(winner);
+  renderBaccRoadMap();
+  showToast(msg+' '+winStr, won?'win':'lose');
+  updateBalanceUI();
+}
+function renderBaccRoadMap() {
+  const el = document.getElementById('baccRoadMap');
+  const colors = {banker:'#DC143C',player:'#1E90FF',tie:'#00C851'};
+  const labels = {banker:'B',player:'P',tie:'T'};
+  el.innerHTML = state.baccRoadMap.slice(-30).map(r =>
+    `<div style="width:22px;height:22px;border-radius:50%;background:${colors[r]};display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:bold;color:white">${labels[r]}</div>`
+  ).join('');
+}
+
+function switchLive(g) {
+  document.getElementById('baccarat-game').classList.toggle('hidden',g!=='baccarat');
+  document.getElementById('roulette-game').classList.toggle('hidden',g!=='roulette');
+  document.getElementById('tabBacc').className = g==='baccarat'?'btn-gold':'btn-outline';
+  document.getElementById('tabRoule').className = g==='roulette'?'btn-gold':'btn-outline';
+}
+
+// ===================== ROULETTE =====================
+const redNums = [1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36];
+function renderRoulettNums() {
+  const container = document.getElementById('rouletteNums');
+  container.innerHTML = '';
+  for (let i=1;i<=36;i++) {
+    const isRed = redNums.includes(i);
+    const div = document.createElement('div');
+    div.className = 'roulette-number';
+    div.id = 'rn'+i;
+    div.style.background = isRed?'rgba(220,20,60,0.5)':'rgba(30,30,30,0.8)';
+    div.textContent = i;
+    div.onclick = () => selectRouletteNum(i);
+    container.appendChild(div);
+  }
+}
+function selectRouletteNum(n) {
+  state.rouletteChoice = n;
+  state.rouletteChoiceType = 'number';
+  document.querySelectorAll('.roulette-number').forEach(el=>el.classList.remove('selected'));
+  const el = document.getElementById('rn'+n);
+  if (el) el.classList.add('selected');
+  document.getElementById('rouletteChoice').textContent = 'Nomor '+n+' (36x)';
+}
+function rouletteOutside(type) {
+  state.rouletteChoice = type;
+  state.rouletteChoiceType = 'outside';
+  document.querySelectorAll('.roulette-number').forEach(el=>el.classList.remove('selected'));
+  const labels = {red:'Merah (2x)',black:'Hitam (2x)',green:'Nol (36x)',odd:'Ganjil (2x)',even:'Genap (2x)',high:'19-36 (2x)'};
+  document.getElementById('rouletteChoice').textContent = labels[type];
+}
+function rouletteClear() {
+  state.rouletteChoice = null;
+  document.querySelectorAll('.roulette-number').forEach(el=>el.classList.remove('selected'));
+  document.getElementById('rouletteChoice').textContent = '-';
+}
+function spinRoulette() {
+  if (!state.rouletteChoice) { showToast('Pilih taruhan terlebih dahulu!','info'); return; }
+  const bet = +document.getElementById('rouletteBet').value;
+  if (!bet||bet<1000) { showToast('Minimal taruhan Rp 1.000','info'); return; }
+  if (bet>state.balance) { showToast('Saldo tidak mencukupi!','lose'); return; }
+  state.balance -= bet;
+  const result = Math.floor(Math.random()*37);
+  const isRed = redNums.includes(result);
+
+  // Animate wheel
+  const wheel = document.getElementById('rouletteWheel');
+  wheel.textContent = '⟳';
+  wheel.style.animation = 'slotSpin 0.1s linear infinite';
+  setTimeout(() => {
+    wheel.style.animation = '';
+    wheel.textContent = result;
+    wheel.style.color = result===0?'#00C851':isRed?'#DC143C':'#fff';
+    state.rouletteHistory.push({n:result,c:result===0?'green':isRed?'red':'black'});
+    renderRouletteHistory();
+
+    let won=false, mult=1;
+    const choice = state.rouletteChoice;
+    if (state.rouletteChoiceType==='number' && +choice===result) { won=true; mult=36; }
+    else if (choice==='red' && isRed) { won=true; mult=2; }
+    else if (choice==='black' && !isRed && result!==0) { won=true; mult=2; }
+    else if (choice==='green' && result===0) { won=true; mult=36; }
+    else if (choice==='odd' && result!==0 && result%2!==0) { won=true; mult=2; }
+    else if (choice==='even' && result!==0 && result%2===0) { won=true; mult=2; }
+    else if (choice==='high' && result>=19) { won=true; mult=2; }
+
+    const winAmt = Math.floor(bet*mult);
+    if (won) {
+      state.balance += winAmt;
+      addHistory('game','Roulette',winAmt-bet,'success');
+      showToast(`🎰 Roulette: ${result}! Menang +${formatRp(winAmt-bet)}`,'win');
+      document.getElementById('rouletteResult').innerHTML = `<span style="color:#00C851">🎉 ${result} — Menang ${formatRp(winAmt)}!</span>`;
+    } else {
+      addHistory('game','Roulette',-bet,'lose');
+      showToast(`🎰 Keluar: ${result}. Tidak menang.`,'lose');
+      document.getElementById('rouletteResult').innerHTML = `<span style="color:#DC143C">❌ Keluar ${result} — Kalah</span>`;
+    }
+    updateBalanceUI();
+  }, 2000);
+}
+function renderRouletteHistory() {
+  const colors = {red:'#DC143C',black:'#222',green:'#00C851'};
+  document.getElementById('rouletteHistory').innerHTML = state.rouletteHistory.slice(-15).map(r =>
+    `<div style="width:28px;height:28px;border-radius:50%;background:${colors[r.c]};border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:bold;color:white">${r.n}</div>`
+  ).join('');
+}
+
+// ===================== SLOT KLASIK =====================
+const slotSymbols = ['🍒','🍋','🍇','🔔','⭐','💎','7️⃣'];
+const slotOdds = {'🍒':5,'🍋':3,'🔔':8,'⭐':20,'💎':50,'7️⃣':100,'🍇':4};
+let slotSpinning = false, autoSpinOn = false;
+
+function slotBetAdj(delta) {
+  const inp = document.getElementById('slotBet');
+  inp.value = Math.max(1000, (+inp.value||0)+delta);
+}
+function slotMaxBet() { document.getElementById('slotBet').value = Math.min(state.balance, 500000); }
+
+function slotSpin() {
+  if (slotSpinning) return;
+  const bet = +document.getElementById('slotBet').value;
+  if (!bet||bet<1000) { showToast('Minimal taruhan Rp 1.000','info'); if(autoSpinOn) toggleAutoSpin(); return; }
+  if (bet>state.balance) { showToast('Saldo tidak mencukupi!','lose'); if(autoSpinOn) toggleAutoSpin(); return; }
+  state.balance -= bet; updateBalanceUI();
+  slotSpinning = true;
+  document.getElementById('slotSpinBtn').disabled = true;
+  document.getElementById('slotResult').textContent = '';
+
+  // Animate
+  const reels = ['reel1','reel2','reel3'];
+  reels.forEach(id => document.getElementById(id).classList.add('spinning'));
+
+  const results = [
+    slotSymbols[Math.floor(Math.random()*slotSymbols.length)],
+    slotSymbols[Math.floor(Math.random()*slotSymbols.length)],
+    slotSymbols[Math.floor(Math.random()*slotSymbols.length)],
+  ];
+
+  // Bias: 15% chance same symbol
+  if (Math.random() < 0.15) { results[1] = results[0]; results[2] = Math.random()<0.3?results[0]:results[2]; }
+  // Rare jackpot
+  if (Math.random() < 0.02) results.fill('7️⃣');
+  if (Math.random() < 0.04) results.fill('💎');
+
+  const delays = [800,1100,1400];
+  delays.forEach((d,i) => {
+    setTimeout(() => {
+      document.getElementById(reels[i]).classList.remove('spinning');
+      document.getElementById(reels[i]).textContent = results[i];
+    }, d);
+  });
+
+  setTimeout(() => {
+    slotSpinning = false;
+    document.getElementById('slotSpinBtn').disabled = false;
+    const [r1,r2,r3] = results;
+    let win = 0;
+    if (r1===r2&&r2===r3) { win = Math.floor(bet * slotOdds[r1]); }
+    else if (r1===r2||r2===r3) {
+      const sym = r1===r2?r1:r2;
+      win = Math.floor(bet * (slotOdds[sym]?Math.floor(slotOdds[sym]*0.3):0));
+    }
+    if (win > 0) {
+      state.balance += win;
+      addHistory('game','Slot Klasik',win-bet,'success');
+      showToast(`🍒 MENANG! ${r1}${r2}${r3} — +${formatRp(win)}`,'win');
+      document.getElementById('slotResult').innerHTML = `<span style="color:#00C851">🏆 MENANG ${formatRp(win)}!</span>`;
+    } else {
+      addHistory('game','Slot Klasik',-bet,'lose');
+      document.getElementById('slotResult').innerHTML = `<span style="color:#DC143C">😔 Tidak menang</span>`;
+    }
+    updateBalanceUI();
+  }, 1600);
+}
+
+function toggleAutoSpin() {
+  autoSpinOn = !autoSpinOn;
+  const btn = document.getElementById('autoSpinBtn');
+  if (autoSpinOn) {
+    btn.className = 'btn-crimson text-xs py-2 flex-1';
+    btn.textContent = '⏹ STOP AUTO';
+    function doAuto() {
+      if (!autoSpinOn) return;
+      slotSpin();
+      state.autoSpinTimer = setTimeout(doAuto, 2200);
+    }
+    doAuto();
+  } else {
+    btn.className = 'btn-outline text-xs py-2 flex-1';
+    btn.textContent = 'AUTO SPIN';
+    clearTimeout(state.autoSpinTimer);
+  }
+}
+</script>
+</body>
+</html>
